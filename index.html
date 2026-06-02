@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特教學校校舍整修工程 — 標案內容研擬系統</title>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;color:#212121;background:#fafafa;line-height:1.8}
+
+/* ===== CSS VARIABLES ===== */
+:root{
+  --blue-900:#0D47A1;--blue-800:#1565C0;--blue-700:#1976D2;--blue-600:#1E88E5;
+  --blue-100:#BBDEFB;--blue-50:#E3F2FD;
+  --amber-700:#FF8F00;--amber-100:#FFECB3;
+  --green-700:#388E3C;--green-50:#E8F5E9;
+  --red-700:#D32F2F;--red-50:#FFEBEE;
+  --gray-50:#FAFAFA;--gray-100:#F5F5F5;--gray-200:#EEEEEE;--gray-300:#E0E0E0;
+  --gray-600:#757575;--gray-800:#424242;
+  --sidebar-w:260px;
+  --shadow:0 2px 8px rgba(0,0,0,.08);
+  --shadow-lg:0 4px 20px rgba(0,0,0,.12);
+}
+
+/* ===== LAYOUT ===== */
+.page-wrapper{display:flex;min-height:100vh}
+
+/* ===== SIDEBAR NAV ===== */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+  background:linear-gradient(180deg,var(--blue-900),var(--blue-800));
+  color:#fff;overflow-y:auto;z-index:100;
+  transition:transform .3s ease;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3);border-radius:2px}
+.sidebar-brand{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.15)}
+.sidebar-brand h2{font-size:1rem;font-weight:700;line-height:1.5}
+.sidebar-brand p{font-size:.75rem;opacity:.7;margin-top:4px}
+.sidebar-nav{padding:12px 0}
+.sidebar-nav a{
+  display:block;padding:8px 20px;color:rgba(255,255,255,.85);text-decoration:none;
+  font-size:.85rem;border-left:3px solid transparent;transition:all .2s
+}
+.sidebar-nav a:hover,.sidebar-nav a.active{
+  background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--amber-700)
+}
+.sidebar-nav a .nav-num{
+  display:inline-block;width:22px;font-weight:700;color:var(--amber-700);font-size:.8rem
+}
+
+/* mobile toggle */
+.sidebar-toggle{
+  display:none;position:fixed;top:12px;left:12px;z-index:200;
+  background:var(--blue-800);color:#fff;border:0;border-radius:6px;
+  width:40px;height:40px;font-size:1.2rem;cursor:pointer;
+  box-shadow:var(--shadow)
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content{
+  margin-left:var(--sidebar-w);flex:1;padding:0;min-width:0
+}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(135deg,var(--blue-800) 0%,var(--blue-700) 50%,var(--blue-600) 100%);
+  color:#fff;padding:60px 48px 48px;position:relative;overflow:hidden
+}
+.hero::after{
+  content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;
+  background:rgba(255,255,255,.04);border-radius:50%
+}
+.hero h1{font-size:2rem;font-weight:900;margin-bottom:8px}
+.hero .subtitle{font-size:1.1rem;opacity:.85;margin-bottom:24px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px}
+.hero-meta .tag{
+  background:rgba(255,255,255,.15);padding:6px 16px;border-radius:20px;
+  font-size:.85rem;backdrop-filter:blur(4px)
+}
+
+/* ===== SECTIONS ===== */
+.content-area{padding:32px 48px 80px;max-width:1000px}
+section{margin-bottom:48px}
+section h2{
+  font-size:1.4rem;font-weight:800;color:var(--blue-800);
+  padding-bottom:10px;border-bottom:3px solid var(--blue-700);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px
+}
+section h2 .sec-num{
+  background:var(--blue-700);color:#fff;border-radius:6px;
+  padding:2px 10px;font-size:.9rem;font-weight:700
+}
+section h3{
+  font-size:1.1rem;font-weight:700;color:var(--blue-900);margin:24px 0 10px;
+  padding-left:12px;border-left:4px solid var(--amber-700)
+}
+section h4{font-size:1rem;font-weight:700;color:var(--gray-800);margin:16px 0 8px}
+p,li{font-size:.95rem;color:var(--gray-800)}
+ul,ol{padding-left:1.5em;margin:8px 0}
+li{margin-bottom:4px}
+
+/* ===== INFO BOXES ===== */
+.info-box{
+  background:var(--blue-50);border-left:4px solid var(--blue-700);
+  padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0
+}
+.warn-box{
+  background:var(--amber-100);border-left:4px solid var(--amber-700);
+  padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0
+}
+.warn-box strong{color:var(--amber-700)}
+.success-box{
+  background:var(--green-50);border-left:4px solid var(--green-700);
+  padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0
+}
+.danger-box{
+  background:var(--red-50);border-left:4px solid var(--red-700);
+  padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0
+}
+
+/* ===== TABLES ===== */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{
+  width:100%;border-collapse:collapse;font-size:.9rem;
+  box-shadow:var(--shadow);border-radius:8px;overflow:hidden
+}
+thead{background:var(--blue-700);color:#fff}
+th{padding:12px 14px;text-align:left;font-weight:600;white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--gray-200)}
+tbody tr:hover{background:var(--blue-50)}
+tbody tr:nth-child(even){background:var(--gray-100)}
+tbody tr:nth-child(even):hover{background:var(--blue-50)}
+
+/* ===== FLOW CHART (text) ===== */
+.flow-chart{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:20px;background:var(--gray-100);border-radius:10px;margin:16px 0
+}
+.flow-step{
+  background:var(--blue-700);color:#fff;padding:10px 18px;border-radius:8px;
+  font-size:.85rem;font-weight:600;text-align:center;min-width:80px
+}
+.flow-arrow{color:var(--blue-700);font-size:1.4rem;font-weight:700}
+
+/* ===== CHECKLIST ===== */
+.checklist{list-style:none;padding:0;margin:16px 0}
+.checklist li{
+  padding:8px 12px 8px 0;border-bottom:1px solid var(--gray-200);
+  display:flex;align-items:flex-start;gap:8px;font-size:.9rem
+}
+.checklist li:last-child{border-bottom:0}
+.checklist input[type="checkbox"]{
+  width:18px;height:18px;margin-top:3px;accent-color:var(--blue-700);flex-shrink:0;cursor:pointer
+}
+
+/* ===== COLLAPSIBLE ===== */
+details{margin:12px 0;border:1px solid var(--gray-300);border-radius:8px;overflow:hidden}
+details[open]{box-shadow:var(--shadow)}
+summary{
+  padding:12px 16px;background:var(--gray-100);cursor:pointer;
+  font-weight:700;font-size:.95rem;color:var(--blue-800);
+  list-style:none;display:flex;align-items:center;gap:8px;
+  user-select:none
+}
+summary::before{content:'';display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid var(--blue-700);transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+summary::-webkit-details-marker{display:none}
+details .details-body{padding:16px 20px}
+
+/* ===== BACK TO TOP ===== */
+.back-top{
+  position:fixed;bottom:24px;right:24px;width:44px;height:44px;
+  background:var(--blue-700);color:#fff;border:0;border-radius:50%;
+  font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transition:all .3s;z-index:99
+}
+.back-top.show{opacity:1;visibility:visible}
+.back-top:hover{background:var(--blue-800);transform:translateY(-2px)}
+
+/* ===== LINKS ===== */
+a{color:var(--blue-700);text-decoration:none}
+a:hover{text-decoration:underline}
+.content-area a{border-bottom:1px dashed var(--blue-600)}
+.content-area a:hover{border-bottom-style:solid}
+
+/* ===== BADGES ===== */
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.75rem;font-weight:600;vertical-align:middle
+}
+.badge-blue{background:var(--blue-100);color:var(--blue-800)}
+.badge-amber{background:var(--amber-100);color:var(--amber-700)}
+.badge-green{background:var(--green-50);color:var(--green-700);border:1px solid var(--green-700)}
+
+/* ===== PRINT ===== */
+@media print{
+  .sidebar,.sidebar-toggle,.back-top{display:none!important}
+  .main-content{margin-left:0!important}
+  .hero{padding:30px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .content-area{padding:20px}
+  details{border:1px solid #ccc}
+  details[open] summary{background:#eee}
+  table{font-size:.8rem}
+  section{page-break-inside:avoid}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-toggle{display:block}
+  .main-content{margin-left:0}
+  .hero{padding:40px 24px 32px}
+  .hero h1{font-size:1.5rem}
+  .content-area{padding:24px 20px 60px}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar Toggle -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">&#9776;</button>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h2>特教學校校舍整修<br>標案研擬系統</h2>
+    <p>Complete Tender Guide</p>
+  </div>
+  <div class="sidebar-nav">
+    <a href="#hero"><span class="nav-num">&bull;</span>封面</a>
+    <a href="#sec1"><span class="nav-num">01</span>標案總覽與流程</a>
+    <a href="#sec2"><span class="nav-num">02</span>標案文件完整架構</a>
+    <a href="#sec3"><span class="nav-num">03</span>服務建議書撰寫指引</a>
+    <a href="#sec4"><span class="nav-num">04</span>設計服務評選標準</a>
+    <a href="#sec5"><span class="nav-num">05</span>特教學校專屬設計規範</a>
+    <a href="#sec6"><span class="nav-num">06</span>耐震補強工程要點</a>
+    <a href="#sec7"><span class="nav-num">07</span>預算編列參考</a>
+    <a href="#sec8"><span class="nav-num">08</span>法規速查表</a>
+    <a href="#sec9"><span class="nav-num">09</span>標案查詢平台</a>
+    <a href="#sec10"><span class="nav-num">10</span>PCC 範本下載清單</a>
+    <a href="#sec11"><span class="nav-num">11</span>投標檢核清單</a>
+    <a href="#sec12"><span class="nav-num">12</span>彰化特教學校背景</a>
+    <a href="#sources"><span class="nav-num">&bull;</span>資料來源</a>
+  </div>
+</nav>
+
+<!-- Main -->
+<div class="page-wrapper">
+<div class="main-content">
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <h1>特教學校校舍整修工程</h1>
+  <p class="subtitle">標案內容研擬系統 &mdash; 從標案結構、法規依據到文件撰寫的完整指引</p>
+  <div class="hero-meta">
+    <span class="tag">適用對象：室內裝修設計公司承接特教學校校舍整修標案</span>
+    <span class="tag">目標學校：國立彰化特殊教育學校</span>
+    <span class="tag">建立日期：2026-06-02</span>
+  </div>
+</header>
+
+<div class="content-area">
+
+<!-- ========== SECTION 1 ========== -->
+<section id="sec1">
+<h2><span class="sec-num">01</span> 標案總覽與流程</h2>
+
+<h3>標案生命週期流程圖</h3>
+<div class="flow-chart">
+  <div class="flow-step">需求確認</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">預算編列</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">招標公告</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">投標</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">開標/評選</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">決標</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">簽約</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">履約</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">驗收</div>
+</div>
+
+<h3>招標方式比較</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>比較項目</th><th>公開招標</th><th>選擇性招標</th><th>限制性招標</th></tr></thead>
+<tbody>
+<tr><td><strong>定義</strong></td><td>不限資格，公開公告邀請廠商投標</td><td>預先辦理資格審查，建立合格廠商名單後邀標</td><td>向特定廠商邀標，不公開公告</td></tr>
+<tr><td><strong>法源</strong></td><td>政府採購法 &sect;19</td><td>政府採購法 &sect;20</td><td>政府採購法 &sect;22</td></tr>
+<tr><td><strong>適用情境</strong></td><td>一般工程、勞務、財物採購</td><td>需特殊技術或經驗的案件</td><td>專屬權利、急迫情事、原供應商後續擴充等</td></tr>
+<tr><td><strong>學校整修標案</strong></td><td>最常見，金額達公告金額時強制適用</td><td>較少使用</td><td>須符合法定要件</td></tr>
+<tr><td><strong>透明度</strong></td><td>最高</td><td>中等</td><td>最低</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>採購金額門檻</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>門檻類型</th><th>金額</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td><strong>公告金額</strong></td><td>150 萬元</td><td>達此金額以上須公開招標（工程類），適用政府採購法完整程序</td></tr>
+<tr><td><strong>查核金額</strong></td><td>5,000 萬元</td><td>工程採購達此金額須報上級機關查核，監辦層級提高</td></tr>
+<tr><td><strong>巨額採購</strong></td><td>2 億元</td><td>工程採購達此金額須刊登政府採購公報</td></tr>
+<tr><td><strong>小額採購</strong></td><td>100 萬元以下</td><td>得不經公開招標程序，逕洽廠商採購</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info-box">
+  <strong>實務提醒：</strong>特教學校校舍整修工程金額通常落在 500 萬至 3,000 萬之間，多數採公開招標方式辦理，部分設計監造案以「最有利標」方式評選。
+</div>
+
+<h3>決標方式</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>決標方式</th><th>說明</th><th>適用情境</th></tr></thead>
+<tbody>
+<tr><td><strong>最低標</strong></td><td>合格廠商中出價最低者得標</td><td>規格明確的施工標案</td></tr>
+<tr><td><strong>最有利標</strong></td><td>依評選委員會綜合評分決定</td><td>設計監造案、統包案、需創意或技術之案件</td></tr>
+<tr><td><strong>評分及格最低標</strong></td><td>先通過技術評分門檻，再取最低報價</td><td>兼顧品質與價格之案件</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ========== SECTION 2 ========== -->
+<section id="sec2">
+<h2><span class="sec-num">02</span> 標案文件完整架構</h2>
+
+<h3>文件效力優先順序</h3>
+<div class="info-box">
+  依<strong>政府採購法第 63 條</strong>規定，各項契約文件之效力優先順序如下（前者優先於後者）：
+</div>
+<ol>
+  <li><strong>契約條款</strong>（含契約本文、特訂條款）</li>
+  <li><strong>投標須知及招標公告</strong></li>
+  <li><strong>開標決標紀錄</strong></li>
+  <li><strong>權責分工表</strong></li>
+  <li><strong>設計圖說</strong>（含平面圖、立面圖、剖面圖、細部大樣圖）</li>
+  <li><strong>特定條款與補充說明</strong></li>
+  <li><strong>工程施工規範</strong>（PCC 施工綱要規範）</li>
+  <li><strong>詳細價目表</strong></li>
+</ol>
+
+<h3>完整招標文件清單</h3>
+<ul class="checklist">
+  <li><input type="checkbox"><span><strong>招標公告</strong> &mdash; 刊登於政府電子採購網，載明標案名稱、金額、投標期限、資格</span></li>
+  <li><input type="checkbox"><span><strong>投標須知</strong> &mdash; 含投標資格、押標金、履約保證金規定、開標方式</span></li>
+  <li><input type="checkbox"><span><strong>投標廠商聲明書</strong> &mdash; 聲明無圍標、綁標等不法情事</span></li>
+  <li><input type="checkbox"><span><strong>委託代理授權書</strong> &mdash; 若非負責人親自投標時使用</span></li>
+  <li><input type="checkbox"><span><strong>採購標單</strong> &mdash; 含詳細價目表、工程數量計算書</span></li>
+  <li><input type="checkbox"><span><strong>保密切結書</strong> &mdash; 評選委員名單保密等</span></li>
+  <li><input type="checkbox"><span><strong>需求說明書（或設計圖說）</strong> &mdash; 業主需求、施作範圍、設計規範</span></li>
+  <li><input type="checkbox"><span><strong>工程採購契約範本</strong> &mdash; 依 PCC 契約範本修訂</span></li>
+  <li><input type="checkbox"><span><strong>評選須知</strong> &mdash; 採最有利標時的評選項目、配分、門檻</span></li>
+</ul>
+
+<details>
+  <summary>押標金與履約保證金規定</summary>
+  <div class="details-body">
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>項目</th><th>金額</th><th>說明</th></tr></thead>
+    <tbody>
+    <tr><td><strong>押標金</strong></td><td>標價 1%~5%</td><td>投標時繳納，未得標者退還。得標不簽約者沒收</td></tr>
+    <tr><td><strong>履約保證金</strong></td><td>契約金額 5%~10%</td><td>簽約時繳納，分階段退還或驗收後退還</td></tr>
+    <tr><td><strong>保固保證金</strong></td><td>契約金額 1%~3%</td><td>驗收合格後繳納，保固期滿退還</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p>依<strong>政府採購法第 30、31 條</strong>規定辦理。</p>
+  </div>
+</details>
+</section>
+
+<!-- ========== SECTION 3 ========== -->
+<section id="sec3">
+<h2><span class="sec-num">03</span> 服務建議書撰寫指引</h2>
+
+<div class="warn-box">
+  <strong>頁數限制：</strong>依「機關委託技術服務廠商評選及計費辦法」規定，服務建議書以不超過 <strong>100 頁</strong>為原則。超過部分評選委員得不予審閱。
+</div>
+
+<h3>第一章：服務計畫目標及範疇</h3>
+<details>
+  <summary>撰寫要點</summary>
+  <div class="details-body">
+    <ul>
+      <li>明確定義本案服務範圍：規劃設計、細部設計、施工監造</li>
+      <li>列出服務目標（如：提升無障礙環境品質、改善教學空間機能、符合耐震安全標準）</li>
+      <li>標示計畫時程概估</li>
+      <li>服務範疇須與招標文件需求說明書完全對應，不遺漏任何項目</li>
+    </ul>
+    <div class="warn-box">
+      <strong>注意：</strong>不要把範疇寫得太大或太小。太大會被質疑能力不足，太小會被認為未充分理解業主需求。
+    </div>
+  </div>
+</details>
+
+<h3>第二章：背景理解與分析</h3>
+<details>
+  <summary>撰寫要點</summary>
+  <div class="details-body">
+    <ul>
+      <li>展現對國立彰化特殊教育學校的深入了解：校園配置、現有建築年份、使用現況</li>
+      <li>分析特教學校的特殊空間需求（不同障別學生之需求差異）</li>
+      <li>校園區位環境分析（交通、地形、氣候）</li>
+      <li>現有設施問題診斷（老舊、漏水、無障礙不足等）</li>
+      <li>相關法規與政策趨勢分析</li>
+    </ul>
+    <div class="info-box">
+      <strong>加分策略：</strong>實地勘查照片 + 現況分析圖 + SWOT 表格，展現對基地的第一手理解。
+    </div>
+  </div>
+</details>
+
+<h3>第三章：工作執行方法及初步建議</h3>
+<details>
+  <summary>撰寫要點</summary>
+  <div class="details-body">
+    <ul>
+      <li>設計理念闡述：以特教學生需求為核心的通用設計思維</li>
+      <li>初步規劃方案（平面配置概念、動線規劃）</li>
+      <li>工法建議：防水、耐震補強、無障礙設施、消防改善</li>
+      <li>材料選用原則：耐久、安全、易維護、符合綠建材標準</li>
+      <li>分期施工策略（不影響教學營運）</li>
+    </ul>
+  </div>
+</details>
+
+<h3>第四章：進度時程及人力配置</h3>
+<details>
+  <summary>撰寫要點</summary>
+  <div class="details-body">
+    <ul>
+      <li>甘特圖（Gantt Chart）呈現各階段時程</li>
+      <li>里程碑（Milestone）設定與管控點</li>
+      <li>組織架構圖：計畫主持人、協同主持人、各專業技師</li>
+      <li>人力投入時數估算表</li>
+      <li>品質管控計畫</li>
+    </ul>
+    <div class="warn-box">
+      <strong>常見錯誤：</strong>甘特圖時程與招標文件要求不一致、人力配置表只列姓名未附資歷、品質管控流程過於籠統。
+    </div>
+  </div>
+</details>
+
+<h3>第五章：廠商相關工程經驗與績效</h3>
+<details>
+  <summary>撰寫要點</summary>
+  <div class="details-body">
+    <ul>
+      <li>依相關程度排列類似案例（特教學校 > 一般學校 > 公共建築 > 其他）</li>
+      <li>每個案例附：案件名稱、業主、金額、完工年份、照片</li>
+      <li>強調與本案相關的技術經驗（無障礙、耐震、校舍整修）</li>
+      <li>附業主滿意度證明或推薦函</li>
+    </ul>
+  </div>
+</details>
+
+<h3>第六章：主辦建築師及關鍵人員資格與經歷</h3>
+<details>
+  <summary>撰寫要點</summary>
+  <div class="details-body">
+    <ul>
+      <li>主持建築師：執照、年資、代表作品、學歷</li>
+      <li>關鍵人員：結構技師、電機技師、消防設備師等各專業證照</li>
+      <li>人員參與本案的時間承諾（％）</li>
+      <li>團隊合作默契說明（過去共同執行案件經驗）</li>
+    </ul>
+    <div class="info-box">
+      <strong>評審重點：</strong>人員資歷的真實性與本案的匹配度，而非純粹年資長短。
+    </div>
+  </div>
+</details>
+</section>
+
+<!-- ========== SECTION 4 ========== -->
+<section id="sec4">
+<h2><span class="sec-num">04</span> 設計服務評選標準</h2>
+
+<h3>評選項目與建議配分</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>評選項目</th><th>說明</th><th>建議配分</th></tr></thead>
+<tbody>
+<tr><td><strong>廠商基本條件</strong></td><td>公司執照、登記規模、財務狀況、品管制度</td><td>10 &ndash; 15%</td></tr>
+<tr><td><strong>類似工程經驗</strong></td><td>同類型學校或特教設施之設計監造實績</td><td>15 &ndash; 20%</td></tr>
+<tr><td><strong>主持建築師資歷</strong></td><td>執業年資、代表作品、專業領域</td><td>10 &ndash; 15%</td></tr>
+<tr><td><strong>設計能力展示</strong></td><td>設計理念、初步規劃構想、空間分析能力</td><td>25 &ndash; 30%</td></tr>
+<tr><td><strong>時程及人力配置</strong></td><td>工作排程合理性、人力專業組合完整性</td><td>10 &ndash; 15%</td></tr>
+<tr><td><strong>服務費用</strong></td><td>報價合理性、費用明細透明度</td><td>10 &ndash; 15%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info-box">
+  <strong>評選委員會組成：</strong>依政府採購法第 94 條及採購評選委員會組織準則，評選委員 <strong>5 人以上</strong>，其中<strong>專家學者人數不得少於 1/3</strong>。委員名單應於開標前保密。
+</div>
+
+<h3>評分門檻</h3>
+<ul>
+  <li>總評分達滿分之 <strong>70%</strong> 以上為合格門檻</li>
+  <li>價格評分通常以最低報價為滿分，其他按比例計算</li>
+  <li>技術評分與價格評分之權重由招標機關訂定</li>
+</ul>
+
+<h3>簡報與答詢</h3>
+<ul>
+  <li>簡報時間：通常 15~20 分鐘</li>
+  <li>答詢時間：通常 10~15 分鐘</li>
+  <li>由計畫主持人親自簡報，展現團隊領導力</li>
+  <li>準備預擬答詢 Q&A（至少 20 題），涵蓋：時程可行性、人力充足性、費用合理性、特教專業度</li>
+</ul>
+</section>
+
+<!-- ========== SECTION 5 ========== -->
+<section id="sec5">
+<h2><span class="sec-num">05</span> 特教學校專屬設計規範</h2>
+
+<h3>無障礙設施法定要求</h3>
+<div class="warn-box">
+  <strong>法源：身心障礙者權益保障法 &sect;57&thinsp;II</strong><br>
+  特殊教育學校為身心障礙者集中就學場所，無障礙設施規格應高於一般學校標準。
+</div>
+<ul>
+  <li>至少一處無障礙通路：<strong>校門 &rarr; 公共建築物/活動場所</strong></li>
+  <li>至少一處無障礙通路連通以下各區：<strong>行政區、教學區、運動活動區、休憩區、服務區</strong></li>
+  <li>各棟建築物至少設一部無障礙電梯（二樓以上）</li>
+  <li>各層樓至少一間無障礙廁所</li>
+  <li>設置無障礙停車位（至少佔總停車位 2%）</li>
+</ul>
+
+<h3>設計依據清單</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>法規/規範</th><th>主管機關</th><th>規範內容</th></tr></thead>
+<tbody>
+<tr><td><strong>建築技術規則第十章</strong></td><td>內政部</td><td>無障礙建築物設計規範</td></tr>
+<tr><td><strong>建築物無障礙設施設計規範</strong></td><td>內政部</td><td>無障礙通路、廁所、升降設備等細部設計標準</td></tr>
+<tr><td><strong>公立高級中等以下學校及特殊教育學校無障礙設施設備設置要點</strong></td><td>教育部</td><td>學校專用無障礙設施設備設置規定</td></tr>
+<tr><td><strong>國民小學及國民中學設施設備基準</strong></td><td>教育部</td><td>學校空間面積與設施基準</td></tr>
+<tr><td><strong>特殊教育法</strong></td><td>教育部</td><td>特教學生學習環境之特殊需求</td></tr>
+<tr><td><strong>身心障礙者權益保障法</strong></td><td>衛福部</td><td>無障礙環境法定義務</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>校舍空間分區</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>分區</th><th>空間類型</th><th>設計要點</th></tr></thead>
+<tbody>
+<tr><td><strong>行政區</strong></td><td>校長室、教務處、輔導室、會議室</td><td>無障礙櫃台高度 &le; 75cm，輪椅可及</td></tr>
+<tr><td><strong>教學區</strong></td><td>普通教室、特教教室、資源教室、實習工場</td><td>門寬 &ge; 90cm、走道 &ge; 150cm，教室內迴轉空間</td></tr>
+<tr><td><strong>運動活動區</strong></td><td>操場、體育館、復健館、游泳池</td><td>輪椅坡道、平坦地面、防撞軟墊</td></tr>
+<tr><td><strong>休憩區</strong></td><td>宿舍、餐廳、休息室</td><td>無障礙床位、降低餐檯高度、緊急呼叫系統</td></tr>
+<tr><td><strong>服務區</strong></td><td>圖書館、輔具室、醫護室</td><td>開架書架降低高度、輔具收納空間充足</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>不同障別之特殊需求</h3>
+
+<details>
+  <summary>聽覺障礙（啟聰學校）</summary>
+  <div class="details-body">
+    <ul>
+      <li><strong>多感官警報系統：</strong>火災警報須同時具備閃光燈 + 震動裝置 + 語音廣播</li>
+      <li>教室安裝環路感應系統（Hearing Loop）搭配助聽器使用</li>
+      <li>視覺化公告系統（LED 跑馬燈、電視螢幕即時字幕）</li>
+      <li>門鈴改為閃光門鈴</li>
+      <li>降低背景噪音：吸音天花板（NRC &ge; 0.70）、地毯或彈性地板</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>視覺障礙（啟明學校）</summary>
+  <div class="details-body">
+    <ul>
+      <li>導盲磚 / 引導地磚鋪設完整動線</li>
+      <li>點字標示系統：教室門牌、電梯按鈕、扶手端部</li>
+      <li>高對比色彩計畫：門框與牆面色差 &ge; 30 LRV</li>
+      <li>適當照明：教室 500 lux 以上，走廊 200 lux 以上，避免眩光</li>
+      <li>扶手連續且端部彎回牆面或地面，防勾掛</li>
+      <li>語音導覽系統</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>智能障礙 / 自閉症</summary>
+  <div class="details-body">
+    <ul>
+      <li><strong>防走失電子圍籬系統：</strong>出入口管制、GPS 或 RFID 定位追蹤</li>
+      <li>環境簡化：減少視覺干擾、色彩柔和、照明穩定（避免閃爍）</li>
+      <li>安全防護：窗戶限開裝置、圓角家具、防夾手門擋</li>
+      <li>情緒調節空間（Sensory Room）：獨立安靜空間，配置減壓設備</li>
+      <li>圖卡化/圖像化標示系統</li>
+      <li>監視系統覆蓋公共區域</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>肢體障礙</summary>
+  <div class="details-body">
+    <ul>
+      <li><strong>輪椅迴轉空間 &ge; 150cm 直徑</strong></li>
+      <li><strong>走道淨寬 &ge; 90cm</strong>（建議 150cm 以上，可雙向通行）</li>
+      <li>坡道坡度 &le; 1:12，每 9m 設置平台</li>
+      <li>門把改為撥桿式，高度 85~90cm</li>
+      <li>洗手台下方淨空 &ge; 65cm（輪椅膝部空間）</li>
+      <li>降低開關、插座高度至 85~110cm</li>
+      <li>無障礙電梯：轎廂 &ge; 160cm&times;150cm</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>重度 / 多重障礙 / 癲癇</summary>
+  <div class="details-body">
+    <ul>
+      <li><strong>隨身 SOS 緊急按鈕：</strong>可穿戴式求救裝置，連動護理站</li>
+      <li><strong>避難等待區：</strong>每層樓防火區劃內設置輪椅避難等待區</li>
+      <li>地面材質防滑（摩擦係數 &ge; 0.6）且具緩衝性</li>
+      <li>癲癇安全措施：避免密閉空間、家具圓角化、地板彈性材質</li>
+      <li>醫護室鄰近教學區，動線便捷</li>
+      <li>急救設備定位明確（AED 每棟至少一台）</li>
+    </ul>
+  </div>
+</details>
+</section>
+
+<!-- ========== SECTION 6 ========== -->
+<section id="sec6">
+<h2><span class="sec-num">06</span> 耐震補強工程要點</h2>
+
+<h3>優先對象</h3>
+<div class="danger-box">
+  <strong>1988/12/31 以前建造之校舍為優先補強對象。</strong>該年度前的建築法規耐震設計標準較低，須優先進行耐震能力評估。
+</div>
+
+<h3>三階段作業流程</h3>
+<div class="flow-chart">
+  <div class="flow-step">耐震能力<br>初步評估</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">詳細評估<br>（結構分析）</div><span class="flow-arrow">&rarr;</span>
+  <div class="flow-step">補強設計<br>或拆除重建</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>階段</th><th>內容</th><th>產出</th></tr></thead>
+<tbody>
+<tr><td><strong>初步評估</strong></td><td>現場勘查 + 圖面審查 + 快速篩選法</td><td>初評報告、建議後續作業方式</td></tr>
+<tr><td><strong>詳細評估</strong></td><td>材料強度試驗 + 結構分析 + 耐震能力計算</td><td>詳評報告、Is 值（耐震指標）</td></tr>
+<tr><td><strong>補強 / 拆除重建</strong></td><td>補強：擴柱、翼牆、鋼構補強等<br>拆除：Is 值過低或補強不經濟時</td><td>補強設計圖說 / 新建設計圖說</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>補助來源</h3>
+<ul>
+  <li>教育部國教署「公立國民中小學校舍耐震能力及設施設備改善計畫」</li>
+  <li>行政院加速推動公共建設方案</li>
+  <li>內政部營建署建築物耐震補強補助</li>
+</ul>
+
+<h3>查詢資源</h3>
+<div class="info-box">
+  <strong>校舍耐震資訊網：</strong><a href="https://school.ncree.org.tw" target="_blank" rel="noopener">school.ncree.org.tw</a><br>
+  可查詢全國各校校舍耐震評估結果與補強進度。
+</div>
+</section>
+
+<!-- ========== SECTION 7 ========== -->
+<section id="sec7">
+<h2><span class="sec-num">07</span> 預算編列參考</h2>
+
+<h3>實際案例金額參考</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>工程類型</th><th>參考金額</th><th>備註</th></tr></thead>
+<tbody>
+<tr><td><strong>老舊建築設施改善工程</strong></td><td>約 700 萬</td><td>含拆除、泥作、水電、油漆、地坪等</td></tr>
+<tr><td><strong>教學大樓講堂優化改善</strong></td><td>約 2,185 萬</td><td>含空調、音響、視聽設備、裝修</td></tr>
+<tr><td><strong>屋頂防水隔熱整修工程</strong></td><td>依規模而定</td><td>通常每棟 150~500 萬</td></tr>
+<tr><td><strong>無障礙設施改善工程</strong></td><td>依範圍而定</td><td>單棟 200~800 萬，全校可達數千萬</td></tr>
+<tr><td><strong>耐震補強工程</strong></td><td>依結構評估</td><td>單棟補強 500~2,000 萬</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>設計監造費用估算</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>建築物類型</th><th>設計費率</th><th>監造費率</th><th>合計</th></tr></thead>
+<tbody>
+<tr><td>一般建築</td><td>4.0~5.5%</td><td>2.0~3.5%</td><td>6.0~9.0%</td></tr>
+<tr><td>學校建築</td><td>4.5~5.5%</td><td>2.5~3.5%</td><td>7.0~9.0%</td></tr>
+<tr><td>特殊建築（含無障礙）</td><td>5.0~6.0%</td><td>2.5~3.5%</td><td>7.5~9.5%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="info-box">
+  費率依「機關委託技術服務廠商評選及計費辦法」附表計算。工程費用越高，費率百分比越低。特教學校因無障礙設計需求較高，費率可適度上調。
+</div>
+
+<h3>預算編列注意事項</h3>
+<ul>
+  <li>工程管理費：通常為工程費的 5~8%</li>
+  <li>物價調整準備金：長期工程建議編列 3~5%</li>
+  <li>空氣污染防制費：依法按工程經費提撥</li>
+  <li>環保規費：營建廢棄物處理費用</li>
+  <li>稅捐：營業稅 5%</li>
+</ul>
+</section>
+
+<!-- ========== SECTION 8 ========== -->
+<section id="sec8">
+<h2><span class="sec-num">08</span> 法規速查表</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>法規名稱</th><th>用途</th><th>連結</th></tr></thead>
+<tbody>
+<tr><td><strong>政府採購法</strong></td><td>標案程序、招標決標規範</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030057" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>政府採購法施行細則</strong></td><td>採購法執行細節</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030058" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>機關委託技術服務廠商評選及計費辦法</strong></td><td>設計監造服務費率計算</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030061" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>採購評選委員會組織準則</strong></td><td>評選委員會組成</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030064" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>建築法</strong></td><td>建築行為之管理</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070109" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>建築技術規則</strong></td><td>建築設計施工標準</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070115" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>建築物無障礙設施設計規範</strong></td><td>無障礙設施細部設計</td><td><a href="https://glrs.moi.gov.tw/LawContent.aspx?id=GL000649" target="_blank" rel="noopener">內政部主管法規</a></td></tr>
+<tr><td><strong>身心障礙者權益保障法</strong></td><td>身心障礙者權益與無障礙環境</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050046" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>特殊教育法</strong></td><td>特教學生學習環境規範</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0080029" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>消防法</strong></td><td>消防安全設備設置</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0120001" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>各類場所消防安全設備設置標準</strong></td><td>消防設備設置細節</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0120029" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>建築物室內裝修管理辦法</strong></td><td>室內裝修審查與施工規範</td><td><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070149" target="_blank" rel="noopener">全國法規資料庫</a></td></tr>
+<tr><td><strong>公共工程施工綱要規範</strong></td><td>施工品質與工法標準</td><td><a href="https://pcces.pcc.gov.tw/CSInew/Default.aspx" target="_blank" rel="noopener">PCC 施工綱要規範</a></td></tr>
+<tr><td><strong>國民小學及國民中學設施設備基準</strong></td><td>學校設施面積與設備標準</td><td><a href="https://edu.law.moe.gov.tw/LawContent.aspx?id=GL000369" target="_blank" rel="noopener">教育部法規</a></td></tr>
+<tr><td><strong>公立高級中等以下學校及特殊教育學校無障礙設施設備設置要點</strong></td><td>學校無障礙設施設備</td><td><a href="https://edu.law.moe.gov.tw/" target="_blank" rel="noopener">教育部法規</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ========== SECTION 9 ========== -->
+<section id="sec9">
+<h2><span class="sec-num">09</span> 標案查詢平台</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>平台名稱</th><th>網址</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><strong>政府電子採購網</strong></td><td><a href="https://web.pcc.gov.tw" target="_blank" rel="noopener">web.pcc.gov.tw</a></td><td>主平台，查詢標案公告、領投標文件、下載決標資訊</td></tr>
+<tr><td><strong>開放政府標案</strong></td><td><a href="https://pcc.mlwmlw.org" target="_blank" rel="noopener">pcc.mlwmlw.org</a></td><td>視覺化搜尋，快速篩選特定機關或類型標案</td></tr>
+<tr><td><strong>彰化縣政府採購資訊</strong></td><td><a href="https://pis.chcg.gov.tw" target="_blank" rel="noopener">pis.chcg.gov.tw</a></td><td>查詢彰化縣地方機關標案</td></tr>
+<tr><td><strong>彰化縣發包中心</strong></td><td><a href="https://pms.chcg.gov.tw" target="_blank" rel="noopener">pms.chcg.gov.tw</a></td><td>彰化縣工程發包資訊</td></tr>
+<tr><td><strong>台灣採購公報網</strong></td><td><a href="https://www.taiwanbuying.com.tw" target="_blank" rel="noopener">taiwanbuying.com.tw</a></td><td>整合各機關採購公報資訊</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info-box">
+  <strong>搜尋技巧：</strong>在政府電子採購網搜尋時，使用關鍵字「特殊教育」「校舍整修」「無障礙改善」可快速定位相關標案。機關名稱可輸入「彰化特殊教育學校」。
+</div>
+</section>
+
+<!-- ========== SECTION 10 ========== -->
+<section id="sec10">
+<h2><span class="sec-num">10</span> PCC 範本下載清單</h2>
+
+<p>以下範本由行政院公共工程委員會（PCC）提供，可於政府採購法規及範例專區下載：</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>範本名稱</th><th>用途</th><th>下載連結</th></tr></thead>
+<tbody>
+<tr><td><strong>投標須知範本</strong></td><td>制定投標資格、程序、注意事項</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+<tr><td><strong>工程採購契約範本</strong></td><td>一般工程採購之契約文件</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+<tr><td><strong>統包工程採購契約範本</strong></td><td>設計 + 施工統包案之契約文件</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+<tr><td><strong>公共工程技術服務契約範本</strong></td><td>設計監造技術服務之契約文件</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+<tr><td><strong>公共工程專案管理契約範本</strong></td><td>PCM 專案管理服務之契約文件</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+<tr><td><strong>最有利標評選須知範本</strong></td><td>最有利標評選項目與配分</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+<tr><td><strong>採購投標廠商聲明書</strong></td><td>廠商聲明無不法情事</td><td><a href="https://www.pcc.gov.tw/Content_List.aspx?n=B49A5B26900B7D7A" target="_blank" rel="noopener">PCC 範例下載</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ========== SECTION 11 ========== -->
+<section id="sec11">
+<h2><span class="sec-num">11</span> 投標檢核清單</h2>
+
+<h3>投標前準備</h3>
+<ul class="checklist">
+  <li><input type="checkbox"><span>確認標案公告內容（金額、資格條件、投標截止期限）</span></li>
+  <li><input type="checkbox"><span>確認公司資格符合（營利事業登記、室內裝修業登記證、建築師事務所執照）</span></li>
+  <li><input type="checkbox"><span>確認實績符合要求（類似案例金額、類型、完工證明）</span></li>
+  <li><input type="checkbox"><span>確認財力證明（淨值、信用額度、銀行往來證明）</span></li>
+  <li><input type="checkbox"><span>押標金準備（匯票、支票或保證金連帶保證書）</span></li>
+  <li><input type="checkbox"><span>廠商聲明書填寫並用印</span></li>
+  <li><input type="checkbox"><span>委託代理授權書（如非負責人投標）</span></li>
+</ul>
+
+<h3>文件製作</h3>
+<ul class="checklist">
+  <li><input type="checkbox"><span>服務建議書已完成且不超過 100 頁</span></li>
+  <li><input type="checkbox"><span>無障礙設計規範已完整納入設計構想</span></li>
+  <li><input type="checkbox"><span>特教學校各障別專屬需求已回應</span></li>
+  <li><input type="checkbox"><span>人力配置表完成（含各專業技師證照影本）</span></li>
+  <li><input type="checkbox"><span>甘特圖時程表完成且與招標文件要求一致</span></li>
+  <li><input type="checkbox"><span>類似案例整理完成（附完工照片與業主證明）</span></li>
+  <li><input type="checkbox"><span>報價明細表完成並驗算</span></li>
+  <li><input type="checkbox"><span>簡報投影片製作完成（簡報用最有利標時）</span></li>
+  <li><input type="checkbox"><span>預擬答詢 Q&A 準備完成</span></li>
+</ul>
+
+<h3>投標前確認</h3>
+<ul class="checklist">
+  <li><input type="checkbox"><span>所有文件依招標須知規定裝訂（頁碼、目錄、裝訂方式）</span></li>
+  <li><input type="checkbox"><span>標封格式正確（標案名稱、廠商名稱、文件類型）</span></li>
+  <li><input type="checkbox"><span>資格文件、服務建議書、報價文件分別密封</span></li>
+  <li><input type="checkbox"><span>確認投標份數（正本 + 副本數量）</span></li>
+  <li><input type="checkbox"><span>確認遞送方式與截止時間（預留充足時間）</span></li>
+  <li><input type="checkbox"><span>準時送達指定地點（逾時視同放棄）</span></li>
+</ul>
+
+<div class="warn-box">
+  <strong>致命錯誤提醒：</strong>以下任一項會直接導致不合格 ——<br>
+  &bull; 逾投標截止時間送達<br>
+  &bull; 押標金金額不足或格式不符<br>
+  &bull; 資格文件不齊全（執照過期、實績不足）<br>
+  &bull; 標封未密封或格式錯誤<br>
+  &bull; 廠商聲明書未簽章
+</div>
+</section>
+
+<!-- ========== SECTION 12 ========== -->
+<section id="sec12">
+<h2><span class="sec-num">12</span> 彰化特殊教育學校背景</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>項目</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td><strong>全名</strong></td><td>國立彰化特殊教育學校</td></tr>
+<tr><td><strong>英文名</strong></td><td>National Changhua Special Education School</td></tr>
+<tr><td><strong>地址</strong></td><td>彰化縣社頭鄉中山路一段 306 號</td></tr>
+<tr><td><strong>主管機關</strong></td><td>教育部國民及學前教育署（國教署）</td></tr>
+<tr><td><strong>學制</strong></td><td>高職部、國中部</td></tr>
+<tr><td><strong>服務對象</strong></td><td>智能障礙、多重障礙、自閉症等身心障礙學生</td></tr>
+<tr><td><strong>校園設施</strong></td><td>無障礙學習環境、足球場、籃球場、復健館、實習工場</td></tr>
+<tr><td><strong>官方網站</strong></td><td><a href="https://www.chsmr.chc.edu.tw" target="_blank" rel="noopener">chsmr.chc.edu.tw</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>校園特色與設計考量</h3>
+<ul>
+  <li>以智能障礙及多重障礙學生為主要服務對象，設計需特別注重安全性與易維護性</li>
+  <li>校園腹地完整，運動設施齊全，整修設計應維持開闊的活動空間</li>
+  <li>復健館為重要教學空間，設備更新需配合治療師使用需求</li>
+  <li>實習工場（烘焙、洗車、清潔等職業訓練）需符合職業安全衛生法規</li>
+  <li>宿舍管理需考量重度障礙學生之夜間照護動線與緊急疏散</li>
+  <li>位於社頭鄉，交通以自用車為主，停車動線與接送區設計須妥善規劃</li>
+</ul>
+</section>
+
+<!-- ========== SOURCES ========== -->
+<section id="sources">
+<h2><span class="sec-num">&bull;</span> 資料來源</h2>
+<ul>
+  <li><a href="https://law.moj.gov.tw" target="_blank" rel="noopener">全國法規資料庫</a> &mdash; 政府採購法、建築法、身心障礙者權益保障法、特殊教育法等</li>
+  <li><a href="https://www.pcc.gov.tw" target="_blank" rel="noopener">行政院公共工程委員會</a> &mdash; 採購法規範例、契約範本、施工綱要規範</li>
+  <li><a href="https://web.pcc.gov.tw" target="_blank" rel="noopener">政府電子採購網</a> &mdash; 標案公告與決標資訊</li>
+  <li><a href="https://pcces.pcc.gov.tw" target="_blank" rel="noopener">PCC 施工綱要規範</a> &mdash; 公共工程施工技術標準</li>
+  <li><a href="https://school.ncree.org.tw" target="_blank" rel="noopener">校舍耐震資訊網</a> &mdash; 國家地震工程研究中心</li>
+  <li><a href="https://glrs.moi.gov.tw" target="_blank" rel="noopener">內政部主管法規查詢系統</a> &mdash; 建築物無障礙設施設計規範</li>
+  <li><a href="https://edu.law.moe.gov.tw" target="_blank" rel="noopener">教育部主管法規查詢系統</a> &mdash; 學校設施設備基準、特教相關法規</li>
+  <li><a href="https://newhouse.591.com.tw" target="_blank" rel="noopener">591 新建案</a> &mdash; 建案與不動產市場資訊</li>
+  <li><a href="https://pcc.mlwmlw.org" target="_blank" rel="noopener">開放政府標案</a> &mdash; 視覺化標案搜尋</li>
+  <li><a href="https://www.chsmr.chc.edu.tw" target="_blank" rel="noopener">國立彰化特殊教育學校官方網站</a></li>
+  <li><a href="https://arkiteki.com" target="_blank" rel="noopener">ArkiTeki 建築法規平台</a> &mdash; 函釋全文檢索、法規主題分類</li>
+</ul>
+
+<p style="margin-top:24px;padding-top:16px;border-top:1px solid var(--gray-300);color:var(--gray-600);font-size:.85rem;">
+  本系統僅供投標準備參考使用，法規條文請以全國法規資料庫最新公告版本為準。<br>
+  建立日期：2026-06-02 &nbsp;|&nbsp; 如菓室內裝修有限公司
+</p>
+</section>
+
+</div><!-- /content-area -->
+</div><!-- /main-content -->
+</div><!-- /page-wrapper -->
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" aria-label="Back to top">&uarr;</button>
+
+<script>
+// Sidebar toggle
+const sidebar = document.getElementById('sidebar');
+const toggle = document.getElementById('sidebarToggle');
+toggle.addEventListener('click', () => { sidebar.classList.toggle('open'); });
+document.addEventListener('click', (e) => {
+  if (window.innerWidth <= 900 && !sidebar.contains(e.target) && e.target !== toggle) {
+    sidebar.classList.remove('open');
+  }
+});
+
+// Active nav highlight
+const navLinks = document.querySelectorAll('.sidebar-nav a');
+const sections = document.querySelectorAll('section, header.hero');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const id = entry.target.id;
+      const activeLink = document.querySelector(`.sidebar-nav a[href="#${id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// Back to top
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 400);
+});
+backTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Smooth scroll for nav links (close sidebar on mobile)
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 900) sidebar.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
